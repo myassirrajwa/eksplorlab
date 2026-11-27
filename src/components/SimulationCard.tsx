@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Star } from 'lucide-react';
 import type { SimulationMeta } from '../data/simulations';
 import { subjectById } from '../data/subjects';
+import { fasesOf } from '../data/curriculum';
 
 export default function SimulationCard({ sim }: { sim: SimulationMeta }) {
   const subj = subjectById(sim.subject);
@@ -19,6 +20,7 @@ export default function SimulationCard({ sim }: { sim: SimulationMeta }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className={`chip ${subj.chip}`}>{subj.short}</span>
           <span className="chip bg-paper text-slate-600 dark:bg-ink-700 dark:text-slate-300">{sim.level}</span>
+          {fasesOf(sim.slug).length > 0 && <span className="chip bg-paper text-slate-600 dark:bg-ink-700 dark:text-slate-300" title="Fase Kurikulum Merdeka">Fase {fasesOf(sim.slug).join('/')}</span>}
           <span className="ml-auto inline-flex items-center gap-1 text-xs text-slate-400"><Clock size={12} aria-hidden="true" /> {sim.minutes} mnt</span>
         </div>
         <h3 className="mt-3 text-lg font-bold">{sim.title}</h3>

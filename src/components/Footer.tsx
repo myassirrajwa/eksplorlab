@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import { Download, ShieldCheck, WifiOff } from 'lucide-react';
+import { usePwaStore } from '../store/pwa';
 import Logo from './Logo';
 
 export default function Footer() {
+  const { installEvent, installed, install } = usePwaStore();
   return (
     <footer className="mt-24 border-t border-surface-line bg-surface dark:border-ink-700 dark:bg-ink-800">
       <div className="container-page grid gap-10 py-12 md:grid-cols-3">
@@ -33,6 +35,13 @@ export default function Footer() {
           <Link to="/privasi" className="mt-2 inline-block text-sm font-semibold text-brand-600 hover:underline dark:text-leaf-400">
             Baca kebijakan privasi
           </Link>
+          <p className="mt-4 flex items-start gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <WifiOff size={18} className="mt-0.5 shrink-0 text-brand-600" aria-hidden="true" />
+            {installed ? 'Terpasang sebagai aplikasi dan bisa dipakai offline.' : 'Setelah dibuka sekali, bisa dipakai tanpa internet.'}
+          </p>
+          {installEvent && !installed && (
+            <button type="button" onClick={install} className="btn-primary mt-3 px-4 py-2"><Download size={16} /> Pasang aplikasi</button>
+          )}
         </div>
       </div>
       <div className="border-t border-surface-line py-5 text-center text-xs text-slate-400 dark:border-ink-700">

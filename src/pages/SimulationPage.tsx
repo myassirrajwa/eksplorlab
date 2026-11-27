@@ -1,23 +1,33 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BookOpen, CheckCircle2, ChevronRight, Circle, Clock, Construction, Globe2, Lightbulb, Sigma } from 'lucide-react';
+import { BookOpen, GraduationCap, CheckCircle2, ChevronRight, Circle, Clock, Construction, Globe2, Lightbulb, Sigma } from 'lucide-react';
 import { SIMULATIONS } from '../data/simulations';
 import { subjectById } from '../data/subjects';
 import { CONTENT } from '../data/content';
 import { SIM_COMPONENTS } from '../simulations/registry';
 import { useProgressStore } from '../store/progress';
 import SimulationCard from '../components/SimulationCard';
+import ChallengePanel from '../components/lab/ChallengePanel';
+import LabNotebook from '../components/lab/LabNotebook';
+import { CHALLENGES } from '../data/challenges';
+import { CURRICULUM, FASE_LABEL, fasesOf } from '../data/curriculum';
 import NotFound from './NotFound';
-
-const PHASE_OF: Record<string, number> = { 'taman-gravitasi': 3, 'rangkaian-listrik': 4, 'grafik-fungsi': 4 };
 
 export default function SimulationPage() {
   const { slug = '' } = useParams();
   const sim = SIMULATIONS.find((s) => s.slug === slug);
   const markVisited = useProgressStore((s) => s.markVisited);
-  const [done, setDone] = useState<number[]>([]);
+  const addTime = useProgressStore((s) => s.addTime);
+  const toggleStep = useProgressStore((s) => s.toggleStep);
+  const done = useProgressStore((s) => s.steps[slug]) ?? [];
 
-  useEffect(() => { if (sim) { markVisited(sim.slug); document.title = `${sim.title} · EksplorLab`; } setDone([]); return () => { document.title = 'EksplorLab'; }; }, [sim, markVisited]);
+  useEffect(() => { if (sim) { markVisited(sim.slug); document.title = `${sim.title} · EksplorLab`; } return () => { document.title = 'EksplorLab'; }; }, [sim, markVisited]);
+  // catat lama belajar: tiap 10 detik selama tab terlihat
+  useEffect(() => {
+    if (!sim) return;
+    const id = window.setInterval(() => { if (!document.hidden) addTime(sim.slug, 10); }, 10_000);
+    return () => window.clearInterval(id);
+  }, [sim, addTime]);
 
   if (!sim) return <NotFound />;
   const subj = subjectById(sim.subject);
@@ -26,7 +36,8 @@ export default function SimulationPage() {
   const Sim = SIM_COMPONENTS[sim.slug];
   const related = SIMULATIONS.filter((s) => s.slug !== sim.slug && (s.subject === sim.subject || s.concepts.some((c) => sim.concepts.includes(c)))).slice(0, 3);
   const fill = related.length < 3 ? SIMULATIONS.filter((s) => s.slug !== sim.slug && !related.includes(s) && s.featured).slice(0, 3 - related.length) : [];
-  const toggle = (i: number) => setDone((d) => (d.includes(i) ? d.filter((x) => x !== i) : [...d, i]));
+  const toggle = (i: number) => toggleStep(sim.slug, i);
+  const challenges = CHALLENGES[sim.slug];
 
   return (
     <div className="container-page py-8">
@@ -45,6 +56,7 @@ export default function SimulationPage() {
             <span className={`chip ${subj.chip}`}>{subj.name}</span>
             <span className="chip bg-surface text-slate-600 dark:bg-ink-700 dark:text-slate-300">{sim.level}</span>
             <span className="inline-flex items-center gap-1 text-xs text-slate-500"><Clock size={12} /> ± {sim.minutes} menit</span>
+            {fasesOf(sim.slug).map((f) => <span key={f} className="chip bg-brand-50 text-brand-700 dark:bg-ink-700 dark:text-leaf-300"><GraduationCap size={12} /> Fase {f}</span>)}
             {sim.concepts.map((c) => <span key={c} className="text-xs text-slate-500">#{c}</span>)}
           </div>
         </div>
@@ -58,8 +70,11 @@ export default function SimulationPage() {
           <div className="card grid-bg grid place-items-center gap-3 px-6 py-16 text-center">
             <Construction size={42} className="text-brand-600" />
             <p className="text-lg font-bold">Simulasi interaktif sedang disiapkan</p>
-            <p className="max-w-md text-sm text-slate-500">Halaman ini sudah berisi materi lengkap. Komponen simulasinya menyusul{PHASE_OF[sim.slug] ? ` di fase ${PHASE_OF[sim.slug]}` : ''}. Sambil menunggu, coba Gerak Parabola yang sudah bisa dimainkan.</p>
-            <Link to="/simulasi/gerak-parabola" className="btn-primary mt-2">Coba Gerak Parabola</Link>
+            <p className="max-w-md text-sm text-slate-500">Halaman ini sudah berisi materi lengkap. Komponen simulasinya menyusul. Sambil menunggu, coba simulasi yang sudah bisa dimainkan.</p>
+            <div className="mt-2 flex flex-wrap justify-center gap-2">
+              <Link to="/simulasi/taman-gravitasi" className="btn-primary">Coba Taman Gravitasi</Link>
+              <Link to="/simulasi/gerak-parabola" className="btn-ghost">Coba Gerak Parabola</Link>
+            </div>
           </div>
         )}
       </section>
@@ -103,6 +118,27 @@ export default function SimulationPage() {
           </section>
         </div>
       )}
+
+      {CURRICULUM[sim.slug] && (
+        <section className="card mt-5 p-5" aria-labelledby="kurikulum-h">
+          <h2 id="kurikulum-h" className="flex items-center gap-2 text-lg font-bold"><GraduationCap size={18} className="text-brand-600" /> Keterkaitan Kurikulum Merdeka</h2>
+          <ul className="mt-3 grid gap-3 md:grid-cols-2">
+            {CURRICULUM[sim.slug].map((c) => (
+              <li key={c.mapel + c.topik} className="rounded-xl bg-paper p-4 dark:bg-ink-950">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold">{c.mapel}</span>
+                  {c.fase.map((f) => <span key={f} className="chip bg-brand-50 text-brand-700 dark:bg-ink-700 dark:text-leaf-300">{FASE_LABEL[f]}</span>)}
+                </div>
+                <p className="mt-1 text-xs font-semibold text-slate-500">Elemen: {c.elemen}</p>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{c.topik}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[11px] text-slate-500">Ringkasan keterkaitan topik dengan Capaian Pembelajaran SMA/MA, bukan kutipan resmi. Sesuaikan dengan Alur Tujuan Pembelajaran (ATP) di sekolahmu.</p>
+        </section>
+      )}
+      {challenges && <div className="mt-8"><ChallengePanel slug={sim.slug} items={challenges} /></div>}
+      <div className="mt-5"><LabNotebook slug={sim.slug} title={sim.title} /></div>
 
       <section className="mt-10" aria-labelledby="terkait-h">
         <h2 id="terkait-h" className="text-xl font-bold">Simulasi terkait</h2>

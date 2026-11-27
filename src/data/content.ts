@@ -10,30 +10,40 @@ export interface SimContent {
 
 export const CONTENT: Record<string, SimContent> = {
   'penjelajah-anatomi': {
-    intro: 'Tubuh manusia tersusun atas sistem organ yang bekerja sama menjaga kita tetap hidup. Di sini kamu bisa memutar model tubuh dan mengenali letak serta fungsi organ utama.',
+    intro: 'Tubuh manusia tersusun atas sistem organ yang bekerja sama menjaga kita tetap hidup. Di sini kamu bisa mengenali letak dan fungsi organ utama, serta mengamati jantung dan paru-paru bekerja.',
     concepts: [
       'Organ adalah kumpulan jaringan yang menjalankan fungsi tertentu, misalnya jantung memompa darah dan paru-paru menukar gas.',
       'Beberapa organ membentuk sistem organ, seperti sistem peredaran darah, pernapasan, pencernaan, dan rangka.',
       'Konten ini bersifat edukatif tentang anatomi dan fisiologi, bukan alat diagnosis atau pengobatan medis.',
     ],
     formulas: [{ name: 'Curah jantung', expr: 'CO = HR × SV', note: 'CO: curah jantung (mL/menit), HR: denyut per menit, SV: volume darah per denyut (mL).' }],
-    steps: ['Putar model tubuh dengan menyeret layar.', 'Pilih jantung dan baca fungsinya.', 'Bandingkan letak paru-paru dan lambung.', 'Tampilkan hanya sistem rangka.'],
+    steps: ['Klik jantung dan baca fungsinya.', 'Tampilkan hanya sistem pernapasan, lalu sistem pencernaan.', 'Pilih aktivitas Lari dan bandingkan curah jantungnya dengan Tidur.', 'Coba Mode Tebak Organ dan kumpulkan skor 5/5.'],
     realWorld: 'Dokter dan tenaga kesehatan mempelajari anatomi tiga dimensi untuk memahami posisi organ sebelum pemeriksaan.',
   },
   'taman-gravitasi': {
-    intro: 'Gravitasi menarik semua benda ke bawah dengan percepatan yang sama, berapa pun massanya, jika hambatan udara diabaikan.',
+    intro: 'Gravitasi menarik semua benda ke bawah dengan percepatan yang sama, berapa pun massanya, jika hambatan udara diabaikan. Di taman ini kamu bisa menjatuhkan bola di empat dunia berbeda dan meluncurkan balok di bidang miring.',
     concepts: [
       'Percepatan gravitasi di Bumi sekitar 9,8 m/s². Di Bulan hanya sekitar 1,6 m/s², sedangkan di Jupiter sekitar 24,8 m/s².',
       'Benda yang dijatuhkan bebas bergerak makin cepat secara teratur karena kecepatannya bertambah sebesar g setiap detik.',
-      'Pada pantulan, sebagian energi hilang sehingga pantulan berikutnya lebih rendah. Besarnya ditentukan koefisien restitusi.',
+      'Tanpa hambatan udara, massa tidak memengaruhi waktu jatuh. Dengan hambatan udara, benda ringan lebih terpengaruh sehingga jatuh lebih lambat.',
+      'Pada pantulan, sebagian energi hilang sehingga pantulan berikutnya lebih rendah. Besarnya ditentukan koefisien restitusi (e).',
+      'Di bidang miring, hanya komponen berat yang sejajar lereng (mg sin θ) yang mendorong balok, sementara gaya gesek menahannya.',
     ],
     formulas: [
       { name: 'Kecepatan jatuh bebas', expr: 'v = g · t', note: 'v: kecepatan (m/s), g: percepatan gravitasi (m/s²), t: waktu (s).' },
       { name: 'Jarak jatuh', expr: 'h = ½ · g · t²', note: 'h: ketinggian yang ditempuh (m).' },
-      { name: 'Hukum II Newton', expr: 'F = m · a', note: 'F: gaya (N), m: massa (kg), a: percepatan (m/s²).' },
+      { name: 'Tinggi pantulan', expr: "h' = e² · h", note: "e: koefisien restitusi (0–1), h': tinggi pantulan berikutnya (m)." },
+      { name: 'Percepatan di bidang miring', expr: 'a = g (sin θ − μ cos θ)', note: 'θ: sudut kemiringan, μ: koefisien gesek. Balok bergerak jika tan θ > μ.' },
+      { name: 'Hukum II Newton', expr: 'ΣF = m · a', note: 'ΣF: gaya total (N), m: massa (kg), a: percepatan (m/s²).' },
     ],
-    steps: ['Jatuhkan bola di gravitasi Bumi.', 'Ganti ke gravitasi Bulan, lalu bandingkan waktunya.', 'Ubah massa bola. Apakah waktu jatuhnya berubah?', 'Atur pantulan dan amati tinggi pantulan berikutnya.'],
-    realWorld: 'Astronaut di Bulan bisa melompat jauh lebih tinggi karena gravitasinya hanya sekitar seperenam gravitasi Bumi.',
+    steps: [
+      'Jatuhkan bola A di Bumi dan bola B di Bulan, lalu bandingkan waktunya.',
+      'Pilih planet yang sama untuk kedua bola dan beri massa berbeda. Apakah waktu jatuhnya berubah?',
+      'Nyalakan hambatan udara dengan massa 0,1 kg vs 10 kg. Apa yang berbeda sekarang?',
+      'Atur koefisien pantul dan bandingkan tinggi pantulan pertama dengan nilai teori.',
+      'Pindah ke Bidang Miring, lalu naikkan sudut sedikit demi sedikit sampai balok mulai meluncur.',
+    ],
+    realWorld: 'Astronaut di Bulan bisa melompat jauh lebih tinggi karena gravitasinya hanya sekitar seperenam gravitasi Bumi. Insinyur jalan juga menghitung gaya di lereng agar kendaraan tidak tergelincir di tanjakan.',
   },
   'lab-kimia': {
     intro: 'Semua zat tersusun atas atom. Saat atom-atom berikatan, terbentuklah molekul dengan sifat yang sama sekali baru.',
@@ -46,7 +56,7 @@ export const CONTENT: Record<string, SimContent> = {
       { name: 'Pembentukan air', expr: '2H₂ + O₂ → 2H₂O', note: 'Dua molekul hidrogen bereaksi dengan satu molekul oksigen.' },
       { name: 'Massa molekul relatif', expr: 'Mr = Σ (jumlah atom × Ar)', note: 'Ar: massa atom relatif tiap unsur.' },
     ],
-    steps: ['Pilih atom hidrogen dan oksigen.', 'Gabungkan menjadi molekul air.', 'Hitung jumlah atom sebelum dan sesudah reaksi.', 'Coba bentuk molekul CO₂.'],
+    steps: ['Pilih atom hidrogen dan oksigen.', 'Gabungkan menjadi molekul air.', 'Coba bentuk molekul CO₂ dan CH₄.', 'Buka Setarakan Reaksi, lalu samakan jumlah atom kiri dan kanan.'],
     realWorld: 'Pembakaran gas di kompor adalah reaksi kimia yang mengubah metana dan oksigen menjadi karbon dioksida dan air.',
   },
   'tata-surya': {

@@ -1,4 +1,4 @@
-// Metadata katalog simulasi. Logika & konten lengkap dibangun di fase berikutnya.
+// Metadata katalog simulasi.
 import type { SubjectId } from './subjects';
 
 export type Level = 'Dasar' | 'Menengah' | 'Lanjut';
@@ -16,10 +16,10 @@ export interface SimulationMeta {
 
 export const SIMULATIONS: SimulationMeta[] = [
   // Simulasi unggulan
-  { slug: 'penjelajah-anatomi', title: 'Penjelajah Anatomi Tubuh', subject: 'kesehatan', level: 'Dasar', minutes: 15, featured: true, summary: 'Putar model tubuh manusia 3D, pilih organ, dan pelajari fungsinya.', concepts: ['Organ', 'Sistem tubuh', 'Fisiologi'] },
+  { slug: 'penjelajah-anatomi', title: 'Penjelajah Anatomi Tubuh', subject: 'kesehatan', level: 'Dasar', minutes: 15, featured: true, summary: 'Jelajahi model tubuh manusia, pilih organ, dan amati kerja jantung serta paru-paru.', concepts: ['Organ', 'Sistem tubuh', 'Fisiologi'] },
   { slug: 'taman-gravitasi', title: 'Taman Gravitasi', subject: 'fisika', level: 'Dasar', minutes: 10, featured: true, summary: 'Ubah besar gravitasi dan amati bagaimana benda jatuh, memantul, dan meluncur.', concepts: ['Gravitasi', 'Percepatan', 'Hukum Newton'] },
   { slug: 'lab-kimia', title: 'Lab Kimia Virtual', subject: 'kimia', level: 'Menengah', minutes: 15, featured: true, summary: 'Susun atom menjadi molekul dan lihat reaksi kimia terjadi secara visual.', concepts: ['Atom', 'Ikatan kimia', 'Reaksi'] },
-  { slug: 'tata-surya', title: 'Penjelajah Tata Surya', subject: 'astronomi', level: 'Dasar', minutes: 12, featured: true, summary: 'Jelajahi planet dalam 3D dan atur kecepatan orbitnya mengelilingi Matahari.', concepts: ['Orbit', 'Planet', 'Revolusi'] },
+  { slug: 'tata-surya', title: 'Penjelajah Tata Surya', subject: 'astronomi', level: 'Dasar', minutes: 12, featured: true, summary: 'Amati planet mengorbit Matahari dari berbagai sudut pandang dan atur kecepatan waktunya.', concepts: ['Orbit', 'Planet', 'Revolusi'] },
   { slug: 'simulator-ekosistem', title: 'Simulator Ekosistem', subject: 'biologi', level: 'Menengah', minutes: 12, featured: true, summary: 'Atur jumlah predator, mangsa, dan makanan, lalu amati keseimbangan populasi.', concepts: ['Rantai makanan', 'Populasi', 'Keseimbangan'] },
   { slug: 'simulator-bisnis', title: 'Simulator Bisnis', subject: 'ekonomi', level: 'Menengah', minutes: 15, featured: true, summary: 'Kelola perusahaan virtual, atur harga dan biaya, lalu lihat dampaknya pada laba.', concepts: ['Laba rugi', 'Harga', 'Keputusan bisnis'] },
   // Simulasi pendukung

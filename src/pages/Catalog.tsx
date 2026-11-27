@@ -4,6 +4,7 @@ import { History, Search, SearchX, Sparkles, X } from 'lucide-react';
 import { SIMULATIONS, type Level } from '../data/simulations';
 import { SUBJECTS, type SubjectId } from '../data/subjects';
 import SimulationCard from '../components/SimulationCard';
+import { fasesOf, type Fase } from '../data/curriculum';
 import { useProgressStore } from '../store/progress';
 
 const LEVELS: Level[] = ['Dasar', 'Menengah', 'Lanjut'];
@@ -15,6 +16,7 @@ export default function Catalog() {
   const q = params.get('q') ?? '';
   const bidang = (params.get('bidang') as SubjectId | null) ?? null;
   const level = (params.get('level') as Level | null) ?? null;
+  const fase = (params.get('fase') as Fase | null) ?? null;
   const sort = ((params.get('urut') as SortKey | null) ?? 'populer') as SortKey;
   const recent = useProgressStore((s) => s.recent);
 
@@ -27,13 +29,13 @@ export default function Catalog() {
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
     const list = SIMULATIONS.filter((s) =>
-      (!bidang || s.subject === bidang) && (!level || s.level === level) &&
+      (!bidang || s.subject === bidang) && (!level || s.level === level) && (!fase || fasesOf(s.slug).includes(fase)) &&
       (!term || [s.title, s.summary, ...s.concepts].join(' ').toLowerCase().includes(term)));
     return [...list].sort((a, b) =>
       sort === 'judul' ? a.title.localeCompare(b.title, 'id') :
       sort === 'durasi' ? a.minutes - b.minutes :
       Number(!!b.featured) - Number(!!a.featured));
-  }, [q, bidang, level, sort]);
+  }, [q, bidang, level, fase, sort]);
 
   const recentSims = recent.map((slug) => SIMULATIONS.find((s) => s.slug === slug)).filter(Boolean).slice(0, 4) as typeof SIMULATIONS;
   // rekomendasi sederhana: bidang yang paling sering dibuka, tapi simulasinya belum pernah dicoba
@@ -43,7 +45,7 @@ export default function Catalog() {
     return SIMULATIONS.filter((s) => subjects.has(s.subject) && !recent.includes(s.slug)).slice(0, 3);
   }, [recentSims, recent]);
 
-  const hasFilter = q || bidang || level;
+  const hasFilter = q || bidang || level || fase;
 
   return (
     <div className="container-page py-10">
@@ -79,6 +81,10 @@ export default function Catalog() {
             <label className="flex-1"><span className="sr-only">Tingkat</span>
               <select value={level ?? ''} onChange={(e) => set('level', e.target.value || null)} className="w-full rounded-xl border border-surface-line bg-paper px-3 py-2.5 dark:border-ink-700 dark:bg-ink-950">
                 <option value="">Semua tingkat</option>{LEVELS.map((l) => <option key={l}>{l}</option>)}
+              </select></label>
+            <label className="flex-1"><span className="sr-only">Fase kurikulum</span>
+              <select value={fase ?? ''} onChange={(e) => set('fase', e.target.value || null)} className="w-full rounded-xl border border-surface-line bg-paper px-3 py-2.5 dark:border-ink-700 dark:bg-ink-950">
+                <option value="">Semua fase</option><option value="E">Fase E (kelas X)</option><option value="F">Fase F (kelas XI–XII)</option>
               </select></label>
             <label className="flex-1"><span className="sr-only">Urutkan</span>
               <select value={sort} onChange={(e) => set('urut', e.target.value === 'populer' ? null : e.target.value)} className="w-full rounded-xl border border-surface-line bg-paper px-3 py-2.5 dark:border-ink-700 dark:bg-ink-950">
