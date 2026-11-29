@@ -2,7 +2,7 @@
 
 > Belajar sains, matematika, dan ilmu sosial dengan **mencoba**, bukan menghafal.
 
-**🌐 Demo langsung:** _(isi tautan Vercel setelah deploy)_
+**🌐 Demo langsung:** https://eksplorlab.vercel.app
 **📦 Repositori:** https://github.com/myassirrajwa/eksplorlab
 
 Karya untuk **HORIZON 2026 — Website Development** dengan tema *Crack The Egg*.
