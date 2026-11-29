@@ -9,6 +9,7 @@ import Insight from '../../components/sim/Insight';
 import LineChart from '../../components/sim/LineChart';
 import { useAnimationFrame } from '../../hooks/useAnimationFrame';
 import { pathLength, pointAt, type P } from '../../utils/path';
+import { pressable } from '../../utils/a11y';
 
 type Mode = 'seri' | 'paralel';
 const VW = 800, VH = 420, BX = 90, TOPY = 80, BOTY = 350, MIDY = 215;
@@ -91,7 +92,7 @@ export default function RangkaianListrik() {
     <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
       <div className="space-y-5 lg:col-start-1 lg:row-start-1">
         <Panel title="Visualisasi" icon={<Eye size={16} />} actions={<span className="font-mono text-xs text-slate-500">I total = {I.toFixed(2)} A</span>}>
-          <svg viewBox={`0 0 ${VW} ${VH}`} className="w-full rounded-xl bg-paper dark:bg-ink-950" role="img" aria-label={`Rangkaian ${mode} dengan ${n} lampu, tegangan ${V} volt, arus total ${I.toFixed(2)} ampere.`}>
+          <svg viewBox={`0 0 ${VW} ${VH}`} className="w-full rounded-xl bg-paper dark:bg-ink-950" role="group" aria-label={`Rangkaian ${mode} dengan ${n} lampu, tegangan ${V} volt, arus total ${I.toFixed(2)} ampere.`}>
             <defs>
               <radialGradient id="glow"><stop offset="0%" stopColor="#fde047" stopOpacity="0.9" /><stop offset="100%" stopColor="#fde047" stopOpacity="0" /></radialGradient>
             </defs>
@@ -117,7 +118,7 @@ export default function RangkaianListrik() {
               <text x={BX} y={MIDY + 16} textAnchor="middle" className="fill-white text-[13px] font-bold">{V} V</text>
             </g>
             {/* saklar */}
-            <g onClick={() => setOn((o) => !o)} className="cursor-pointer">
+            <g className="cursor-pointer" {...pressable(() => setOn((o) => !o), `Saklar ${on ? 'tertutup' : 'terbuka'}, tekan untuk ${on ? 'membuka' : 'menutup'}`, { pressed: on })}>
               <rect x="140" y={BOTY - 26} width="80" height="52" fill="transparent" />
               <circle cx="150" cy={BOTY} r="6" className="fill-ink-900 dark:fill-slate-200" />
               <circle cx="210" cy={BOTY} r="6" className="fill-ink-900 dark:fill-slate-200" />

@@ -4,6 +4,7 @@ import Panel from '../../components/sim/Panel';
 import Segmented from '../../components/sim/Segmented';
 import Toggles from '../../components/sim/Toggles';
 import Insight from '../../components/sim/Insight';
+import { pressable } from '../../utils/a11y';
 
 type Gate = 'AND' | 'OR' | 'XOR' | 'NOT';
 const BASE: Record<Gate, (a: number, b: number) => number> = {
@@ -28,7 +29,7 @@ const GX = 270, GY = 110; // pojok kiri atas simbol gerbang (90 × 80)
 
 function Switch({ y, v, label, onClick }: { y: number; v: number; label: string; onClick: () => void }) {
   return (
-    <g onClick={onClick} className="cursor-pointer" role="button" aria-label={`Input ${label} = ${v}, klik untuk mengubah`} tabIndex={0} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onClick()}>
+    <g className="cursor-pointer" {...pressable(onClick, `Input ${label} bernilai ${v}, tekan untuk mengubah`, { pressed: v === 1 })}>
       <rect x="40" y={y - 22} width="76" height="44" rx="22" fill={v ? ON : '#cbd5e1'} style={{ transition: 'fill 0.2s' }} />
       <circle cx={v ? 94 : 62} cy={y} r="17" fill="white" style={{ transition: 'cx 0.2s' }} />
       <text x="20" y={y + 6} textAnchor="middle" className="fill-ink-900 text-[18px] font-extrabold dark:fill-white">{label}</text>
@@ -65,7 +66,7 @@ export default function GerbangLogika() {
     <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
       <div className="space-y-5">
         <Panel title={`Gerbang ${name}`} icon={<Eye size={16} />} actions={<span className="font-mono text-xs font-semibold text-brand-700 dark:text-leaf-300">{EXPR[name]}</span>}>
-          <svg viewBox="0 0 640 300" className="w-full rounded-xl bg-paper dark:bg-ink-950" role="img" aria-label={`Gerbang ${name} dengan input A ${A}${one ? '' : ` dan B ${B}`}, keluaran ${Y}.`}>
+          <svg viewBox="0 0 640 300" className="w-full rounded-xl bg-paper dark:bg-ink-950" role="group" aria-label={`Gerbang ${name} dengan input A ${A}${one ? '' : ` dan B ${B}`}, keluaran ${Y}.`}>
             {/* kabel input */}
             {one ? (
               <path d={`M116 100 H190 V150 H${GX}`} fill="none" stroke={A ? ON : OFF} strokeWidth="5" strokeLinejoin="round" />

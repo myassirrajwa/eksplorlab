@@ -22,9 +22,9 @@ const term = (c: number, s: string, first = false) => {
   return `${sign}${a === 1 && s ? '' : num(a)}${s}`;
 };
 
-interface Params { m: number; c: number; a: number; b: number; qc: number; A: number; B: number; D: number }
+export interface Params { m: number; c: number; a: number; b: number; qc: number; A: number; B: number; D: number }
 
-function makeFn(kind: Kind, p: Params) {
+export function makeFn(kind: Kind, p: Params) {
   if (kind === 'linear') return { f: (x: number) => p.m * x + p.c, label: `y = ${(term(p.m, 'x', true) + term(p.c, '')) || '0'}` };
   if (kind === 'kuadrat') return { f: (x: number) => p.a * x * x + p.b * x + p.qc, label: `y = ${(term(p.a, 'x²', true) + term(p.b, 'x', !p.a) + term(p.qc, '', !p.a && !p.b)) || '0'}` };
   return { f: (x: number) => p.A * Math.sin(p.B * x) + p.D, label: `y = ${num(p.A)} sin(${num(p.B)}x)${term(p.D, '')}` };

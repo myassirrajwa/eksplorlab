@@ -6,9 +6,10 @@ import Segmented from '../../components/sim/Segmented';
 import Insight from '../../components/sim/Insight';
 import LineChart from '../../components/sim/LineChart';
 import { fmtID } from '../../utils/path';
+import { pressable } from '../../utils/a11y';
 
 type Mode = 'koin' | 'dadu' | 'duadadu';
-const OUTCOMES: Record<Mode, { labels: string[]; probs: number[] }> = {
+export const OUTCOMES: Record<Mode, { labels: string[]; probs: number[] }> = {
   koin: { labels: ['Angka', 'Gambar'], probs: [0.5, 0.5] },
   dadu: { labels: ['1', '2', '3', '4', '5', '6'], probs: Array(6).fill(1 / 6) },
   duadadu: { labels: Array.from({ length: 11 }, (_, i) => String(i + 2)), probs: Array.from({ length: 11 }, (_, i) => (6 - Math.abs(i - 5)) / 36) },
@@ -108,14 +109,14 @@ export default function Peluang() {
           <div className="mt-4"><Readout items={[['Banyak lemparan', fmtID(n)], [`Muncul "${O.labels[event]}"`, fmtID(counts[event] ?? 0)], ['Frekuensi harapan', fh.toFixed(1)], ['Frek. relatif', `${((rel[event] ?? 0) * 100).toFixed(2)}%`], ['Peluang teoretis', `${(p * 100).toFixed(2)}%`], ['Selisih', `${(err * 100).toFixed(2)}%`]]} /></div>
         </Panel>
         <Panel title="Sebaran Hasil" icon={<BarChart3 size={16} />}>
-          <svg viewBox="0 0 640 260" className="w-full" role="img" aria-label="Diagram batang frekuensi relatif dibanding peluang teoretis">
+          <svg viewBox="0 0 640 260" className="w-full" role="group" aria-label="Diagram batang frekuensi relatif dibanding peluang teoretis">
             {[0, 0.25, 0.5, 0.75, 1].map((f) => <line key={f} x1="50" x2="620" y1={220 - f * 200} y2={220 - f * 200} className="stroke-surface-line dark:stroke-ink-600" />)}
             {[0, 0.5, 1].map((f) => <text key={f} x="44" y={224 - f * 200} textAnchor="end" className="fill-slate-500 text-[10px]">{((f * maxBar) * 100).toFixed(0)}%</text>)}
             {O.labels.map((l, i) => {
               const x = 56 + i * BW;
               const hRel = (rel[i] / maxBar) * 200, hTh = (O.probs[i] / maxBar) * 200;
               return (
-                <g key={l} onClick={() => changeEvent(i)} className="cursor-pointer">
+                <g key={l} className="cursor-pointer" {...pressable(() => changeEvent(i), `Pantau hasil ${l}: frekuensi relatif ${(rel[i] * 100).toFixed(1)} persen, peluang teoretis ${(O.probs[i] * 100).toFixed(1)} persen`, { pressed: i === event })}>
                   <rect x={x + BW * 0.15} y={220 - hRel} width={BW * 0.7} height={hRel} rx="4" fill={i === event ? '#2E6F40' : '#80b991'} style={{ transition: 'all 0.25s' }} />
                   <line x1={x + BW * 0.08} x2={x + BW * 0.92} y1={220 - hTh} y2={220 - hTh} stroke="#e11d48" strokeWidth="3" />
                   <text x={x + BW / 2} y="240" textAnchor="middle" className={`text-[12px] ${i === event ? 'fill-brand-700 font-bold dark:fill-leaf-300' : 'fill-slate-500'}`}>{l}</text>

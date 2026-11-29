@@ -21,7 +21,7 @@ export default function LabNotebook({ slug, title }: { slug: string; title: stri
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const saveImage = async () => {
-    const svg = document.querySelector<SVGSVGElement>('section[aria-label="Area simulasi"] svg[role="img"]');
+    const svg = document.querySelector<SVGSVGElement>('section[aria-label="Area simulasi"] svg[role="img"], section[aria-label="Area simulasi"] svg[role="group"]');
     if (!svg) { setImgMsg('Visualisasi belum tersedia.'); return; }
     try { await svgToPng(svg, `eksplorlab-${slug}.png`); setImgMsg('Gambar tersimpan ke folder unduhan.'); }
     catch { setImgMsg('Browser menolak membuat gambar. Coba browser lain.'); }

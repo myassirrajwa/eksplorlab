@@ -55,6 +55,13 @@ export default function Tentang() {
           <p className="text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-leaf-400">Latar belakang</p>
           <h2 id="latar-h" className="mt-1 text-2xl font-extrabold">Kenapa EksplorLab dibuat?</h2>
           <p className="mt-3 text-slate-600 dark:text-slate-400">EksplorLab dibangun dengan tema <b>"Membangun Platform Pembelajaran Digital Interaktif melalui Visualisasi dan Simulasi"</b>. Tujuannya membantu siswa SMA memahami konsep lewat pengalaman, bukan hafalan.</p>
+          <div className="mt-5 flex gap-3 rounded-2xl border border-[#c5192d]/30 bg-[#c5192d]/5 p-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#c5192d] text-center text-[10px] font-extrabold leading-tight text-white">SDG<br />4</span>
+            <div className="text-sm">
+              <p className="font-bold">Mendukung SDG 4: Pendidikan Berkualitas</p>
+              <p className="mt-1 text-slate-600 dark:text-slate-400">Gratis, tanpa akun, ringan di HP, bisa dipakai offline, dan bisa dioperasikan dengan keyboard, agar siswa di sekolah dengan fasilitas dan internet terbatas tetap mendapat pengalaman praktikum yang setara.</p>
+            </div>
+          </div>
         </div>
         <ul className="grid gap-4 sm:grid-cols-3">
           {PROBLEMS.map(([t, d], i) => (

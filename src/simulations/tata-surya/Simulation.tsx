@@ -8,6 +8,7 @@ import Toggles from '../../components/sim/Toggles';
 import Insight from '../../components/sim/Insight';
 import { useAnimationFrame } from '../../hooks/useAnimationFrame';
 import { fmtID } from '../../utils/path';
+import { pressable } from '../../utils/a11y';
 
 // a: jarak rata-rata (SA), T: periode (hari), d: diameter (km)
 export const PLANETS = [
@@ -62,7 +63,7 @@ export default function TataSurya() {
     <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
       <div className="space-y-5 lg:col-start-1 lg:row-start-1">
         <Panel title="Visualisasi" icon={<Eye size={16} />} actions={<span className="font-mono text-xs text-slate-500">hari ke-{fmtID(Math.floor(day.current))} · {years.toFixed(2)} th Bumi</span>}>
-          <svg viewBox={`0 0 ${VW} ${VH}`} className="w-full rounded-xl bg-[#0b1120]" role="img" aria-label={`Tata surya, hari ke-${Math.floor(day.current)}. Planet terpilih ${P.name}.`}>
+          <svg viewBox={`0 0 ${VW} ${VH}`} className="w-full rounded-xl bg-[#0b1120]" role="group" aria-label={`Tata surya, hari ke-${Math.floor(day.current)}. Planet terpilih ${P.name}.`}>
             <defs>
               <radialGradient id="ts-sun"><stop offset="0%" stopColor="#fff7ed" /><stop offset="35%" stopColor="#fde047" /><stop offset="70%" stopColor="#f97316" stopOpacity="0.6" /><stop offset="100%" stopColor="#f97316" stopOpacity="0" /></radialGradient>
               <radialGradient id="ts-shade" cx="35%" cy="35%"><stop offset="0%" stopColor="white" stopOpacity="0.45" /><stop offset="60%" stopColor="white" stopOpacity="0" /><stop offset="100%" stopColor="black" stopOpacity="0.45" /></radialGradient>
@@ -112,7 +113,7 @@ export default function TataSurya() {
             <thead><tr className="text-left text-xs text-slate-500"><th className="pb-2 font-medium">Planet</th><th className="pb-2 font-medium">a (SA)</th><th className="pb-2 font-medium">T (tahun)</th><th className="pb-2 font-medium">T²</th><th className="pb-2 font-medium">a³</th><th className="pb-2 font-medium">T² ÷ a³</th></tr></thead>
             <tbody className="font-mono">
               {PLANETS.map((p) => { const T = p.T / 365.26; return (
-                <tr key={p.id} onClick={() => setSel(p.id)} className={`cursor-pointer border-t border-surface-line dark:border-ink-600 ${p.id === sel ? 'bg-brand-50 font-bold dark:bg-ink-950' : 'hover:bg-paper dark:hover:bg-ink-950'}`}>
+                <tr key={p.id} {...pressable(() => setSel(p.id), `Tampilkan data ${p.name}`, { pressed: p.id === sel })} className={`cursor-pointer border-t border-surface-line dark:border-ink-600 ${p.id === sel ? 'bg-brand-50 font-bold dark:bg-ink-950' : 'hover:bg-paper dark:hover:bg-ink-950'}`}>
                   <td className="py-1.5 font-sans"><span className="mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: p.color }} />{p.name}</td>
                   <td>{p.a}</td><td>{T.toFixed(2)}</td><td>{fmtID(T * T, 2)}</td><td>{fmtID(p.a ** 3, 2)}</td><td className="text-brand-700 dark:text-leaf-300">{((T * T) / p.a ** 3).toFixed(3)}</td>
                 </tr>
@@ -130,7 +131,7 @@ function PlanetDot({ q, s, sel, onPick, label }: { q: { p: (typeof PLANETS)[numb
   const { p, x, y } = q;
   const r = p.r * s;
   return (
-    <g onClick={() => onPick(p.id)} className="cursor-pointer" role="button" aria-label={`Pilih ${p.name}`}>
+    <g className="cursor-pointer" {...pressable(() => onPick(p.id), `Pilih planet ${p.name}`, { pressed: p.id === sel })}>
       <circle cx={x} cy={y} r={r + 8} fill="transparent" />
       {p.id === 'saturnus' && <ellipse cx={x} cy={y} rx={r * 2} ry={r * 0.6} fill="none" stroke="#fde68a" strokeWidth="3" opacity="0.8" />}
       <circle cx={x} cy={y} r={r} fill={p.color} />

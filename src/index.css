@@ -8,6 +8,8 @@
     @apply bg-paper text-ink-900 font-sans antialiased transition-colors duration-300 dark:bg-ink-950 dark:text-slate-100;
   }
   :focus-visible { @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-paper dark:ring-offset-ink-950; }
+  /* ring Tailwind tidak tampil di elemen SVG, jadi pakai outline untuk fokus keyboard */
+  svg [tabindex]:focus-visible { outline: 3px solid #4f9a62; outline-offset: 3px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }

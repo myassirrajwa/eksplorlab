@@ -6,6 +6,7 @@ import Readout from '../../components/sim/Readout';
 import Segmented from '../../components/sim/Segmented';
 import Insight from '../../components/sim/Insight';
 import { useAnimationFrame } from '../../hooks/useAnimationFrame';
+import { pressable } from '../../utils/a11y';
 
 type Sys = 'semua' | 'saraf' | 'pernapasan' | 'peredaran' | 'pencernaan' | 'ekskresi' | 'rangka';
 const SYS_LABEL: Record<Exclude<Sys, 'semua'>, string> = { saraf: 'Sistem saraf', pernapasan: 'Sistem pernapasan', peredaran: 'Sistem peredaran darah', pencernaan: 'Sistem pencernaan', ekskresi: 'Sistem ekskresi', rangka: 'Sistem rangka' };
@@ -68,7 +69,7 @@ export default function PenjelajahAnatomi() {
   const next = () => { setQ(newQuestion(q.ans)); setPicked(null); };
 
   const part = (id: string, node: ReactNode) => (
-    <g key={id} onClick={() => !quiz && setSel(id)} opacity={vis(id)} className={quiz ? '' : 'cursor-pointer'} style={{ transition: 'opacity 0.3s' }} role={quiz ? undefined : 'button'} aria-label={quiz ? undefined : `Pilih ${byId(id).name}`}>
+    <g key={id} opacity={vis(id)} className={quiz ? '' : 'cursor-pointer'} style={{ transition: 'opacity 0.3s' }} {...pressable(() => setSel(id), `Pilih organ ${byId(id).name}`, { disabled: quiz, pressed: sel === id })}>
       {node}
       {focus === id && <g className="pointer-events-none" filter="url(#an-glow)" opacity="0.9">{node}</g>}
     </g>
@@ -83,7 +84,7 @@ export default function PenjelajahAnatomi() {
       <div className="space-y-5 lg:col-start-1 lg:row-start-1">
         <Panel title={quiz ? 'Tebak Organ' : 'Model Tubuh'} icon={<Eye size={16} />} actions={<span className="font-mono text-xs text-slate-500">♥ {hr} bpm · napas {rr}/mnt</span>}>
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <svg viewBox="0 0 400 640" className="mx-auto max-h-[560px] w-full rounded-xl bg-paper dark:bg-ink-950" role="img" aria-label={quiz ? 'Organ yang disorot perlu ditebak' : `Model tubuh, organ terpilih: ${O.name}`}>
+            <svg viewBox="0 0 400 640" className="mx-auto max-h-[560px] w-full rounded-xl bg-paper dark:bg-ink-950" role="group" aria-label={quiz ? 'Organ yang disorot perlu ditebak' : `Model tubuh, organ terpilih: ${O.name}`}>
               <defs><filter id="an-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" /></filter></defs>
               {/* siluet tubuh */}
               <g fill="#f5d0b5" opacity={0.25 + skin} stroke="#d6a585" strokeWidth="2">
